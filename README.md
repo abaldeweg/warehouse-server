@@ -59,6 +59,7 @@ r.Use(cors.SetDefaultCorsHeaders())
 |CORS_ALLOW_ORIGIN      |Allowed origins
 |API_CORE               |API endpoint for the core
 |AUTH_API_ME            |Authentication API endpoint
+|UPDATE_FEED_URL        |URL to the news feed
 
 ### core
 
