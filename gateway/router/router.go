@@ -411,6 +411,19 @@ func Routes() *gin.Engine {
 			ac := controllers.NewAnalyzeController(mongoDB, db)
 			ac.GetShopSearchEntries(c)
 		})
+
+		apiUpdate := apiCore.Group(`/api/update`)
+		apiUpdate.Use(func(c *gin.Context) {
+			if !authenticator(c) {
+				c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"msg": "Unauthorized"})
+				return
+			}
+			c.Next()
+		})
+		apiUpdate.GET(`/news`, RoleMiddleware("ROLE_USER"), func(c *gin.Context) {
+			uc := controllers.NewUpdateController(viper.GetString("UPDATE_FEED_URL"))
+			uc.News(c)
+		})
 	}
 
 	return r

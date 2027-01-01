@@ -1591,6 +1591,36 @@ paths:
           description: Unauthorized
         500:
           description: Internal Server Error
+  /apis/core/1/api/update/news:
+    get:
+      summary: Get the news items of the update feed
+      responses:
+        200:
+          description: List of news items, empty if no feed URL is configured
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    description:
+                      type: string
+                    link:
+                      type: string
+                      format: uri
+                    published:
+                      type: string
+                      format: date-time
+                      example: "2026-12-30T14:57:00+01:00"
+        401:
+          description: Unauthorized
+        403:
+          description: Forbidden  
+        500:
+          description: Internal Server Error
   /apis/core/1/api/book/clean:
     delete:
       summary: Delete all books for the authenticated user's branch that are sold or removed
